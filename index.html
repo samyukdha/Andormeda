@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Andromeda</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<style>
+:root{--bg:#0a0b14;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--tx:#e8e9f3;--mut:#8b8fa8;--g:linear-gradient(135deg,#7c5cff,#3dd6f5)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tx);background:
+radial-gradient(900px 500px at 15% -10%,rgba(124,92,255,.28),transparent),
+radial-gradient(800px 500px at 100% 110%,rgba(61,214,245,.18),transparent),
+radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),
+radial-gradient(1px 1px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 65%,#fff5,transparent),var(--bg)}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0}
+.logo{font-size:22px;font-weight:600;display:flex;gap:8px;align-items:center}
+.logo i{font-style:normal;background:var(--g);-webkit-background-clip:text;color:transparent;font-size:26px}
+.screen{display:none;height:100%}.screen.on{display:flex}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);box-shadow:0 20px 60px #0006}
+input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px 14px;font:inherit;outline:none;margin-top:10px}
+input:focus,textarea:focus{border-color:#7c5cff;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+button{font:inherit;border:1px solid var(--line);background:var(--glass);color:var(--tx);border-radius:12px;padding:10px 16px;cursor:pointer;transition:.2s}
+button:hover{background:rgba(255,255,255,.1)}.pri{background:var(--g);border:0;color:#fff;font-weight:600}.pri:hover{filter:brightness(1.1)}
+.mut{color:var(--mut);font-size:14px}.err{color:#ff7a8a;font-size:14px;min-height:20px;margin-top:8px}
+/* auth + profiles */
+#s-auth,#s-prof{align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;gap:6px}
+#s-auth .card{width:100%;max-width:380px;padding:30px;margin-top:18px}
+.grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:760px;margin:28px 0}
+.pcard{width:130px;padding:18px 10px;cursor:pointer;transition:.25s}.pcard:hover{transform:translateY(-4px);box-shadow:0 10px 40px rgba(124,92,255,.35)}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;padding:3px;background:var(--g);display:grid;place-items:center}
+.av span{width:100%;height:100%;border-radius:50%;background:#12132000;background:#10111d;display:grid;place-items:center;font:600 24px "Space Grotesk",sans-serif}
+/* chat */
+#side{width:270px;padding:16px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);background:rgba(10,11,20,.6)}
+#list{flex:1;overflow:auto}.conv{padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.conv:hover,.conv.on{background:var(--glass);color:var(--tx)}.conv span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.conv b{opacity:.5}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
+.pill{font-size:12.5px;color:var(--mut);border:1px solid var(--line);background:var(--glass);padding:6px 12px;border-radius:99px}
+#msgs{flex:1;overflow:auto;padding:24px 16px}.col{max-width:760px;margin:0 auto}
+.m{margin:14px 0;line-height:1.6;animation:in .3s ease}.m.user{background:linear-gradient(135deg,rgba(124,92,255,.55),rgba(61,214,245,.35));padding:10px 16px;border-radius:18px 18px 4px 18px;width:fit-content;max-width:80%;margin-left:auto;white-space:pre-wrap}
+.m.assistant{white-space:pre-wrap}pre{background:#0006;border:1px solid var(--line);padding:12px;border-radius:12px;overflow:auto;white-space:pre}code{font-family:ui-monospace,monospace;font-size:13px;background:#0005;padding:1px 5px;border-radius:5px}pre code{background:none;padding:0}
+.dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--g);animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-6px);opacity:.4}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+#empty{text-align:center;margin-top:12vh}#empty h2{font-size:38px;background:var(--g);-webkit-background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+#bar{padding:14px 16px 20px}#bar .col{display:flex;gap:10px;align-items:flex-end;padding:10px 10px 10px 16px}
+#bar textarea{margin:0;border:0;background:none;resize:none;max-height:160px;box-shadow:none!important;padding:8px 0}
+#send{width:42px;height:42px;padding:0;border-radius:50%}
+/* dialogs */
+dialog{background:#13142a;color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(92vw,380px);box-shadow:0 30px 80px #000a}dialog.wide{width:min(94vw,680px)}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-direction:row-reverse}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}td button{padding:5px 9px;font-size:12px;margin-right:4px}
+@media(max-width:700px){#side{display:none}}
+</style></head><body>
+
+<div id="s-auth" class="screen on">
+  <div class="logo"><i>✦</i>Andromeda</div><div class="mut">One mind. Many private minds.</div>
+  <div class="card"><h3>Office sign in</h3><div class="mut" style="margin-top:6px">Shared by everyone in your office</div>
+    <input id="u" placeholder="Office username" autocomplete="off"><input id="p" type="password" placeholder="Office password">
+    <button class="pri" style="width:100%;margin-top:16px" onclick="officeLogin()">Continue</button><div class="err" id="err"></div></div>
+</div>
+
+<div id="s-prof" class="screen"><div class="logo"><i>✦</i>Andromeda</div><h2 style="margin-top:14px">Who's using this?</h2>
+  <div class="mut">Each profile is protected by its own PIN</div><div class="grid" id="grid"></div>
+  <button class="ghost" onclick="signOut()">Sign out of office</button></div>
+
+<div id="s-chat" class="screen">
+  <div id="side"><div class="logo"><i>✦</i>Andromeda</div>
+    <button class="pri" onclick="newConv()">+ New chat</button><div id="list"></div>
+    <div class="mut" id="who"></div>
+    <div style="display:flex;gap:8px"><button style="flex:1" onclick="lock()">Switch profile</button><button id="adm" style="display:none" onclick="openAdmin()">Admin</button></div></div>
+  <div id="main"><header><b id="title">New chat</b><span class="pill">🔒 One shared AI account · your chats are private to you</span></header>
+    <div id="msgs"><div class="col" id="thread"></div></div>
+    <div id="bar"><div class="col card"><textarea id="in" rows="1" placeholder="Message Andromeda…"></textarea>
+      <button id="send" class="pri" onclick="send()">➤</button></div></div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const md=t=>esc(t).replace(/```(?:\w*\n)?([\s\S]*?)```/g,"<pre><code>$1</code></pre>").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>");
+let acct=sessionStorage.acct||null, ptok=null, me=null, cur=null, idle;   // profile token lives in memory only
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))};
+
+async function api(path,method="GET",body){
+  const tok=(path==="/profiles"||path==="/unlock")?acct:ptok;
+  const r=await fetch("/api"+path,{method,headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){ if(r.status===401&&tok===ptok&&ptok){lock();} throw new Error(d.detail||"Error"); }
+  return d;
+}
+function ask(title,fields,okText="Continue"){return new Promise(res=>{
+  const d=document.createElement("dialog");
+  d.innerHTML=`<form method="dialog"><h3>${title}</h3>${fields.map(f=>`<input name="${f.n}" placeholder="${f.p}" type="${f.t||"text"}" autocomplete="off" ${f.m?`maxlength="${f.m}" inputmode="numeric"`:""}>`).join("")}<div class="row"><button value="ok" class="pri">${okText}</button><button value="x">Cancel</button></div></form>`;
+  document.body.appendChild(d);d.showModal();d.querySelector("input").focus();
+  d.addEventListener("close",()=>{const v=d.returnValue==="ok"?Object.fromEntries(new FormData(d.querySelector("form"))):null;d.remove();res(v)});
+})}
+const toast=m=>alert(m);
+
+async function officeLogin(){try{acct=(await api("/login","POST",{username:$("#u").value,password:$("#p").value})).token;sessionStorage.acct=acct;loadProfiles()}catch(e){$("#err").textContent=e.message}}
+function signOut(){sessionStorage.clear();location.reload()}
+
+async function loadProfiles(){
+  show("s-prof");let ps;try{ps=await api("/profiles")}catch(e){return signOut()}
+  $("#grid").innerHTML="";
+  ps.forEach(p=>{const d=document.createElement("div");d.className="card pcard";d.innerHTML=`<div class="av"><span>${esc(p.name[0].toUpperCase())}</span></div>${esc(p.name)}`;d.onclick=()=>unlockProfile(p);$("#grid").appendChild(d)});
+  const n=document.createElement("div");n.className="card pcard";n.innerHTML=`<div class="av"><span>＋</span></div>New profile`;n.onclick=createProfile;$("#grid").appendChild(n);
+}
+async function createProfile(){const v=await ask("New profile",[{n:"name",p:"Your name"},{n:"pin",p:"Choose a 4–6 digit PIN",t:"password",m:6}],"Create");if(!v)return;
+  try{await api("/profiles","POST",v);loadProfiles()}catch(e){toast(e.message)}}
+async function unlockProfile(p){const v=await ask(`Hi ${esc(p.name)} — enter PIN`,[{n:"pin",p:"PIN",t:"password",m:6}],"Unlock");if(!v)return;
+  try{const d=await api("/unlock","POST",{profile_id:p.id,pin:v.pin});ptok=d.token;me=d;enterChat()}catch(e){toast(e.message)}}
+
+function enterChat(){show("s-chat");$("#who").textContent="Signed in as "+me.name;$("#adm").style.display=me.is_admin?"":"none";cur=null;renderEmpty();loadList();resetIdle()}
+function lock(){ptok=null;me=null;cur=null;clearTimeout(idle);loadProfiles()}
+function resetIdle(){clearTimeout(idle);if(ptok)idle=setTimeout(lock,10*60*1000)}   // auto-lock after 10 min
+["click","keydown","mousemove"].forEach(e=>document.addEventListener(e,()=>ptok&&resetIdle()));
+
+async function loadList(){const cs=await api("/conversations");$("#list").innerHTML="";
+  cs.forEach(c=>{const d=document.createElement("div");d.className="conv"+(c.id===cur?" on":"");d.innerHTML=`<span>${esc(c.title)}</span>`;
+    const x=document.createElement("b");x.textContent="×";x.onclick=async e=>{e.stopPropagation();await api("/conversations/"+c.id,"DELETE");if(cur===c.id){cur=null;renderEmpty()}loadList()};
+    d.appendChild(x);d.onclick=()=>openConv(c);$("#list").appendChild(d)})}
+function renderEmpty(){$("#title").textContent="New chat";$("#thread").innerHTML=`<div id="empty"><h2>Hello, ${esc(me.name)}</h2><div class="mut">How can I help today?</div><div class="chips">${["Explain quantum computing simply","Help me write a polite email","Summarise a topic for my exam","Give me a study plan"].map(t=>`<button onclick="chip(this)">${t}</button>`).join("")}</div></div>`}
+const chip=b=>{$("#in").value=b.textContent;send()};
+async function openConv(c){cur=c.id;$("#title").textContent=c.title;$("#thread").innerHTML="";(await api(`/conversations/${c.id}/messages`)).forEach(m=>add(m.role,m.content));loadList()}
+async function newConv(){cur=(await api("/conversations","POST")).id;$("#title").textContent="New chat";$("#thread").innerHTML="";loadList()}
+function add(role,text){const d=document.createElement("div");d.className="m "+role;role==="user"?d.textContent=text:d.innerHTML=md(text);$("#thread").appendChild(d);$("#msgs").scrollTop=1e9;return d}
+async function send(){const t=$("#in").value.trim();if(!t)return;if(!cur)await newConv();
+  $("#in").value="";$("#in").style.height="auto";add("user",t);const w=add("assistant","");w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+  try{w.innerHTML=md((await api(`/conversations/${cur}/chat`,"POST",{message:t})).content)}catch(e){w.textContent="⚠ "+e.message}loadList();$("#msgs").scrollTop=1e9}
+$("#in").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#in").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"});
+
+async function openAdmin(){let rows;try{rows=await api("/admin/profiles")}catch(e){return toast(e.message)}
+  const d=document.createElement("dialog");d.className="wide";
+  d.innerHTML=`<h3>Admin · Profiles</h3><p class="mut">Usage counts only. Admins cannot read anyone's chats.</p><table><tr><th>Profile<th>Messages<th>Last active<th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}${r.is_admin?" ★":""}${r.disabled?" (off)":""}<td>${r.messages}<td>${r.last_active||"—"}<td>${r.is_admin?"":`<button data-a="pin" data-i="${r.id}">Reset PIN</button><button data-a="tog" data-i="${r.id}">${r.disabled?"Enable":"Disable"}</button><button data-a="del" data-i="${r.id}">Delete</button>`}</tr>`).join("")}</table><div class="row"><button class="pri" id="cl">Close</button></div>`;
+  document.body.appendChild(d);d.showModal();d.querySelector("#cl").onclick=()=>d.remove();
+  d.onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.dataset.i;
+    try{if(b.dataset.a==="pin"){const v=await ask("Set temporary PIN",[{n:"pin",p:"New 4–6 digit PIN",t:"password",m:6}],"Reset");if(!v)return;await api(`/admin/profiles/${id}/reset-pin`,"POST",v)}
+    else if(b.dataset.a==="tog")await api(`/admin/profiles/${id}/toggle`,"POST");
+    else if(confirm("Delete this profile and ALL its chats?"))await api(`/admin/profiles/${id}`,"DELETE");else return;
+    d.remove();openAdmin()}catch(err){toast(err.message)}}}
+
+if(acct)loadProfiles();
+</script></body></html>

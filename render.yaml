@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: andromeda
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+      - key: MODEL
+        sync: false      # enter the current Gemini Flash model name from AI Studio
+      - key: LLM_KEY
+        sync: false      # paste your Gemini key in Render's dashboard, never in this file
+      - key: OFFICE_USER
+        value: office
+      - key: OFFICE_PASS
+        sync: false      # choose the shared office password in Render's dashboard
