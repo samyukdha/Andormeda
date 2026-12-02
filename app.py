@@ -234,7 +234,7 @@ async def chat(cid: int, b: ChatIn, p=Depends(profile)):
                               headers={"Authorization": f"Bearer {LLM_KEY}"} if LLM_KEY else {})
             r.raise_for_status()
             answer = r.json()["choices"][0]["message"]["content"]
-      except httpx.HTTPStatusError as e:
+    except httpx.HTTPStatusError as e:
         raise HTTPException(502, f"LLM error {e.response.status_code}: {e.response.text[:300]}")
     except Exception as e:
         raise HTTPException(502, f"LLM unavailable ({type(e).__name__}). Check LLM_URL / LLM_KEY / MODEL.")
